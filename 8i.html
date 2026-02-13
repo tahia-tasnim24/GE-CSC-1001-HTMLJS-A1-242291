@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Flip Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background-color: #f2f2f2;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .heads-btn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .tails-btn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .heads-btn:hover {
+            background-color: #388e3c;
+        }
+
+        .tails-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Coin Flip Game</h1>
+    <button class="heads-btn" onclick="playGame('heads')">Heads</button>
+    <button class="tails-btn" onclick="playGame('tails')">Tails</button>
+
+    <script>
+       
+        let score = { wins: 0, losses: 0 };
+        if (localStorage.getItem('coinFlipScore')) {
+            score = JSON.parse(localStorage.getItem('coinFlipScore'));
+            console.log("Score loaded from localStorage:", score);
+        }
+
+        function playGame(guess) {
+            
+            let result = Math.random() < 0.5 ? 'heads' : 'tails';
+            console.log("Coin landed on:", result);
+
+          
+            if (guess === result) {
+                console.log("You win!");
+                score.wins += 1;
+            } else {
+                console.log("You lose!");
+                score.losses += 1;
+            }
+            console.log("Current Score:", score);
+
+            // Save updated score to localStorage
+            localStorage.setItem('coinFlipScore', JSON.stringify(score));
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4j - Mini Product with Actions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f2f2f2;
+        }
+
+        .product-box {
+            border: 1px solid black;
+            padding: 20px;
+            width: 300px;
+            background-color: white;
+            text-align: center;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .price {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .add-btn, .buy-btn {
+            border: none;
+            padding: 10px 16px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .add-btn {
+            background-color: orange;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background-color: darkorange;
+        }
+
+        .buy-btn {
+            background-color: gold;
+            color: black;
+        }
+
+        .buy-btn:hover {
+            background-color: darkgoldenrod;
+        }
+    </style>
+    <script>
+        function addToCart() {
+            alert("Added");
+        }
+
+        function buyNow() {
+            console.log("Loading...");
+            setTimeout(() => {
+                alert("Purchased");
+            }, 1000); // 1 second delay to simulate loading
+        }
+    </script>
+</head>
+<body>
+
+    <div class="product-box">
+        <p><strong>Adults Plain Cotton T-shirt</strong></p>
+        <p class="price">Price: $7.99</p>
+
+        <button class="add-btn" onclick="addToCart()">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow()">Buy now</button>
+    </div>
+
+</body>
+</html>

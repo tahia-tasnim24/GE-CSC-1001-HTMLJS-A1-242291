@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7a - Functions Practice</title>
+</head>
+<body>
+    <h1>Functions Practice</h1>
+
+    <script>
+     
+
+        function greet() {
+            console.log("Hello!");
+        }
+
+        greet();
+        greet();
+
+        function greetWithName(name) {
+            console.log(`Hello ${name}!`);
+        }
+
+        greetWithName("Alice");
+        greetWithName("Bob");
+
+        function greetOptional(name) {
+            if (name === undefined || name === null || name === "") {
+                console.log("Hi there!");
+            } else {
+                console.log(`Hello ${name}!`);
+            }
+        }
+
+        greetOptional("Charlie");
+        greetOptional(); // no name
+        greetOptional(""); // empty string
+
+        
+
+        function convertLength(length, from, to) {
+            
+            from = from.toLowerCase();
+            to = to.toLowerCase();
+
+            
+            const mileToKm = 1.6;
+            const mileToFt = 5280;
+            const kmToFt = 3281;
+
+            let lengthInFeet;
+
+            
+            if (from === 'miles') {
+                lengthInFeet = length * mileToFt;
+            } else if (from === 'km') {
+                lengthInFeet = length * kmToFt;
+            } else if (from === 'ft') {
+                lengthInFeet = length;
+            } else {
+                return `Invalid unit: ${from}`;
+            }
+
+            
+            let result;
+            if (to === 'miles') {
+                result = lengthInFeet / mileToFt;
+                return `${Math.round(result)} miles`;
+            } else if (to === 'km') {
+                result = lengthInFeet / kmToFt;
+                return `${Math.round(result)} km`;
+            } else if (to === 'ft') {
+                result = lengthInFeet;
+                return `${Math.round(result)} ft`;
+            } else {
+                return `Invalid unit: ${to}`;
+            }
+        }
+
+        console.log(convertLength(50, 'miles', 'km'));   // 80 km
+        console.log(convertLength(32, 'km', 'miles'));   // 20 miles
+        console.log(convertLength(50, 'km', 'km'));      // 50 km
+        console.log(convertLength(5, 'ft', 'miles'));    // 0 miles
+        console.log(convertLength(10, 'km', 'ft'));      // 32810 ft
+        console.log(convertLength(100, 'yards', 'km'));  // Invalid unit: yards
+        console.log(convertLength(10, 'km', 'inch'));    // Invalid unit: inch
+    </script>
+</body>
+</html>
